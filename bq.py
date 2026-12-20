@@ -14,6 +14,6 @@ def get_client():
 
 
 def run_query(sql: str):
-    """Run a SQL query and return the result as a table (DataFrame)."""
     client = get_client()
-    return client.query(sql).to_dataframe()
+    job_config = bigquery.QueryJobConfig(maximum_bytes_billed=100_000_000)  # 100 MB cap
+    return client.query(sql, job_config=job_config).to_dataframe()
